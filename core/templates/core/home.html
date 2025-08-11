@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+<!--  -->
+{% block title %}Home - My Django App{% endblock %}
+<!--  -->
+{% block content %}
+<div class="text-center">
+    <h1 class="text-4xl font-bold text-gray-800 mb-6">Welcome to My Django App</h1>
+    <p class="text-lg text-gray-600 mb-8">This is the home page content.</p>
+    <div class="space-x-4">
+        <a href="{% url 'core:about' %}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            Learn More
+        </a>
+        <a href="{% url 'core:contact' %}" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+            Contact Us
+        </a>
+    </div>
+</div>
+{% endblock %}
