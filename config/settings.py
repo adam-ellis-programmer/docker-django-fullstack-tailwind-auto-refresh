@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # custom apps
     'core',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -81,7 +82,7 @@ DATABASES = {
         'NAME': 'feedapp',
         'USER': 'feeduser',
         'PASSWORD': 'feedpass',
-        'HOST': 'db',
+        'HOST': 'db', 
         'PORT': '5432',
     }
 }
@@ -136,3 +137,15 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Custom User Model
+AUTH_USER_MODEL = 'accounts.AppUser'
+
+
+# Development-only additions (was +=)
+if DEBUG:
+    # Add browser reload for automatic page refresh
+    INSTALLED_APPS.append('django_browser_reload')
+    MIDDLEWARE.append(
+        'django_browser_reload.middleware.BrowserReloadMiddleware')

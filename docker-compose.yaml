@@ -1,5 +1,5 @@
 services:
-  db:
+  db: # ← This becomes the hostname
     image: postgres:15
     volumes:
       - postgres_data:/var/lib/postgresql/data/
