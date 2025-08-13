@@ -247,30 +247,36 @@
 </div>
 
 <script>
-  // Update home page content based on auth state
-  function updateHomePageForAuthState() {
-    if (currentUser) {
-      // Option A: Immediate redirect
+  // 🎯 Listen for auth state changes from base.html
+  document.addEventListener('authStateChanged', function (event) {
+    const { authenticated, user } = event.detail
+    updateHomePageForAuthState(authenticated, user)
+  })
+
+  // Single, clear function to handle auth state changes
+  function updateHomePageForAuthState(authenticated, user) {
+    if (authenticated) {
+      // Option A: Immediate redirect to profile
       window.location.href = '{% url "accounts:profile_page" %}'
 
-      // Option B: Show logged-in content (current behavior)
-      // document.getElementById('loggedOutCTA').classList.add('hidden');
-      // document.getElementById('loggedInCTA').classList.remove('hidden');
-      // document.getElementById('loggedOutBottomCTA').classList.add('hidden');
-      // document.getElementById('loggedInBottomCTA').classList.remove('hidden');
+      // Option B: Show logged-in content instead of redirecting
+      // showLoggedInContent();
     } else {
-      // Show logged out content (default)
-      document.getElementById('loggedOutCTA').classList.remove('hidden')
-      document.getElementById('loggedInCTA').classList.add('hidden')
-      document.getElementById('loggedOutBottomCTA').classList.remove('hidden')
-      document.getElementById('loggedInBottomCTA').classList.add('hidden')
+      // Show logged out content (default state)
+      showLoggedOutContent()
     }
   }
 
-  // Listen for auth state changes
-  document.addEventListener('DOMContentLoaded', function () {
-    // Wait a bit for the auth check to complete, then update home page
-    setTimeout(updateHomePageForAuthState, 100)
-  })
+  function showLoggedOutContent() {
+    // Show logged out bottom CTA
+    document.getElementById('loggedOutBottomCTA').classList.remove('hidden')
+    document.getElementById('loggedInBottomCTA').classList.add('hidden')
+  }
+
+  function showLoggedInContent() {
+    // Show logged in bottom CTA
+    document.getElementById('loggedOutBottomCTA').classList.add('hidden')
+    document.getElementById('loggedInBottomCTA').classList.remove('hidden')
+  }
 </script>
 {% endblock %}

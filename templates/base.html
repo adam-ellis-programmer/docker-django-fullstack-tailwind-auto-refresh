@@ -298,7 +298,7 @@
 
       async function checkAuthStatus() {
         try {
-          const response = await fetch("{% url 'accounts:auth_status_api' %}")
+          const response = await fetch('/accounts/auth-status/')
           const data = await response.json()
 
           if (data.authenticated) {
@@ -308,9 +308,21 @@
             currentUser = null
             updateNavForLoggedOutUser()
           }
+
+          // 🎯 Dispatch custom event when auth check completes
+          document.dispatchEvent(
+            new CustomEvent('authStateChanged', {
+              detail: { user: currentUser, authenticated: !!currentUser },
+            })
+          )
         } catch (error) {
           console.error('Error checking auth status:', error)
           updateNavForLoggedOutUser()
+          document.dispatchEvent(
+            new CustomEvent('authStateChanged', {
+              detail: { user: null, authenticated: false },
+            })
+          )
         }
       }
 
